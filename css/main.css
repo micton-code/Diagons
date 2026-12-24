@@ -31,17 +31,29 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 .ventasDiagons-container .producto img {
-  width: 100%;
+  width: 20rem;
   height: auto;
   object-fit: cover;
-  margin: 10px 0px 20px;
+  margin: 10px auto 20px;
 }
-.ventasDiagons-container .producto h3 {
-  font-size: 2rem;
-  text-shadow: #ddb00d 0.5px 0.5px 2px;
+.ventasDiagons-container .producto .producto-comprar {
+  display: flex;
+  justify-content: space-between;
+}
+.ventasDiagons-container .producto .producto-comprar h3 {
+  font-size: 2.8rem;
+  text-shadow: #dc4e0f 0.5px 0.5px 2px;
   color: #21211f;
-  padding: 0.8rem 1rem;
+  padding: 0 1rem;
   margin: 1rem 0;
+}
+.ventasDiagons-container .producto .producto-comprar .btn-comprar {
+  background-color: #dc4e0f;
+  color: #fff;
+  width: 100px;
+  height: 50px;
+  border-radius: 20px;
+  margin-right: 50px;
 }
 .ventasDiagons-container .producto p {
   font-size: 1.6rem;
@@ -260,7 +272,7 @@ footer .footer-container .up {
   display: flex;
   width: 100%;
   height: 130px;
-  background-color: orange;
+  background-color: #6adaf4;
 }
 footer .footer-container .up section {
   display: flex;
@@ -293,7 +305,7 @@ footer .footer-container .down {
   font-size: 1.2rem;
   height: auto;
   text-align: center;
-  background-color: orange;
+  background-color: #6adaf4;
   color: black;
 }
 
