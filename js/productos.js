@@ -1,44 +1,20 @@
-// fetch('../json/vitrinaProductos.json')
-//         // Manejar la respuesta de la solicitud
-//         .then(response => response.json())
-//         // Procesar los datos de los productos
-//         .then(productosDiagons => {
-//             const container = document.querySelector('.ventasDiagons-container-info');
+const WHATSAPP_VENDEDOR = '584125043105'; // Código de país + número (sin '+', espacios ni ceros iniciales)
 
-//             productosDiagons.forEach(producto => {
-//                 // Crear un artículo para cada producto
-//                 const article = document.createElement('article');
-//                 // Agregar la clase 'producto' al artículo
-//                 article.classList.add('producto');
-                
-//                 // Agregar el contenido del producto al artículo
-//                 article.innerHTML = `
-//                     <img src="${producto.imagen1}" alt="${producto.titulo}" loading="lazy">
-//                     <div class="producto-comprar">
-//                         <h3>${producto.titulo}</h3>
-//                         <button class="btn-comprar">Comprar</button>
-//                     </div>
-//                     <p>${producto.precio}</p>
-//                     <p>${producto.descripcion}</p>
-//                 `;
-                
-//                 // Agregar la segunda imagen si existe
-//                 if (producto.imagen2) {
-//                     article.innerHTML += `<img src="${producto.imagen2}" alt="${producto.titulo}" loading="lazy">`;
-//                 }
-//                 // Agregar el artículo al contenedor
-//                 container.appendChild(article);
-//             });
-//         })
-// // Manejar errores en la solicitud
-// .catch(err => console.error('Error cargando productos:', err));
+function escaparHtml(valor = '') {
+    return String(valor)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
-
-
-//PRUEBA DE CODIGO PARA ENVIAR MENSAJE POR WHATSAPP CON INFORMACION DEL PRODUCTO
-const WHATSAPP_VENDEDOR = '584125043105'; // Reemplaza con código de país + número (sin '+', espacios ni ceros iniciales)
+function normalizarTelefono(numero) {
+    return String(numero || '').replace(/\D/g, '');
+}
 
 function construirUrlWhatsApp(producto, numero = WHATSAPP_VENDEDOR) {
+    const destino = normalizarTelefono(numero) || WHATSAPP_VENDEDOR;
     const lineas = [
         'Hola, vi este producto en Diagons y me interesa comprarlo:',
         `• Producto: ${producto.titulo}`,
@@ -47,61 +23,70 @@ function construirUrlWhatsApp(producto, numero = WHATSAPP_VENDEDOR) {
         `• Página: ${window.location.href}`
     ].filter(Boolean);
 
-    return `https://wa.me/${numero}?text=${encodeURIComponent(lineas.join('\n'))}`;
+    return `https://wa.me/${destino}?text=${encodeURIComponent(lineas.join('\n'))}`;
 }
 
-fetch('../json/vitrinaProductos.json')
-    .then(response => {
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-        return response.json();
-    })
-    .then(productosDiagons => {
-        const container = document.querySelector('.ventasDiagons-container-info');
-        if (!container) return;
+document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('.ventasDiagons-container-info');
+    if (!container) {
+        console.warn('No se encontró .ventasDiagons-container-info en esta vista.');
+        return;
+    }
 
-        container.innerHTML = '';
-        const mapaProductos = new Map();
+    fetch('/json/vitrinaProductos.json', { cache: 'no-store' })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(productosDiagons => {
+            container.innerHTML = '';
+            const mapaProductos = new Map();
 
-        productosDiagons.forEach((producto, index) => {
-            const idProducto = producto.id ?? `prod-${index}`;
-            mapaProductos.set(idProducto, producto);
+            productosDiagons.forEach((producto, index) => {
+                const idProducto = producto.id ?? `prod-${index}`;
+                mapaProductos.set(idProducto, producto);
 
-            const article = document.createElement('article');
-            article.classList.add('producto');
-            article.dataset.productoId = idProducto;
+                const article = document.createElement('article');
+                article.classList.add('producto');
+                article.dataset.productoId = idProducto;
 
-            const segundaImagen = producto.imagen2
-                ? `<img src="${producto.imagen2}" alt="${producto.titulo}" loading="lazy">`
-                : '';
+                const tituloSeguro = escaparHtml(producto.titulo);
+                const precioSeguro = escaparHtml(producto.precio ?? '');
+                const descSegura = escaparHtml(producto.descripcion ?? '');
+                const img1Segura = escaparHtml(producto.imagen1 ?? '');
+                const segundaImagen = producto.imagen2
+                    ? `<img src="${escaparHtml(producto.imagen2)}" alt="${tituloSeguro}" loading="lazy">`
+                    : '';
 
-            article.innerHTML = `
-                <img src="${producto.imagen1}" alt="${producto.titulo}" loading="lazy">
-                <div class="producto-comprar">
-                    <h3>${producto.titulo}</h3>
-                    <button type="button" class="btn-comprar" data-producto-id="${idProducto}">Comprar</button>
-                </div>
-                <p>${producto.precio}</p>
-                <p>${producto.descripcion}</p>
-                ${segundaImagen}
-            `;
+                article.innerHTML = `
+                    <img src="${img1Segura}" alt="${tituloSeguro}" loading="lazy">
+                    <div class="producto-comprar">
+                        <h3>${tituloSeguro}</h3>
+                        <button type="button" class="btn-comprar" data-producto-id="${escaparHtml(idProducto)}">Comprar</button>
+                    </div>
+                    <p>${precioSeguro}</p>
+                    <p>${descSegura}</p>
+                    ${segundaImagen}
+                `;
 
-            container.appendChild(article);
+                container.appendChild(article);
+            });
+
+            container.addEventListener('click', event => {
+                const boton = event.target.closest('.btn-comprar');
+                if (!boton) return;
+
+                const producto = mapaProductos.get(boton.dataset.productoId);
+                if (!producto) return;
+
+                const url = construirUrlWhatsApp(producto, producto.whatsapp || WHATSAPP_VENDEDOR);
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+        })
+        .catch(err => {
+            console.error('Error cargando productos:', err);
+            container.innerHTML = '<p>No se pudo cargar la vitrina en este momento.</p>';
         });
-
-        // Un solo listener para todos los botones "Comprar" (incluso si recargas la vitrina)
-        container.addEventListener('click', event => {
-            const boton = event.target.closest('.btn-comprar');
-            if (!boton) return;
-
-            const idProducto = boton.dataset.productoId;
-            const producto = mapaProductos.get(idProducto);
-            if (!producto) return;
-
-            const numeroDestino = producto.whatsapp || WHATSAPP_VENDEDOR;
-            const url = construirUrlWhatsApp(producto, numeroDestino);
-            window.open(url, '_blank', 'noopener,noreferrer');
-        });
-    })
-    .catch(err => console.error('Error cargando productos:', err));
+});

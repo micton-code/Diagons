@@ -1,0 +1,66 @@
+@use '../abstracts/variables' as *;
+
+// REUTILIZACIÓN (Placeholders)
+
+    // Tarjetas de Redes Sociales (WhatsApp y Telegram)
+%flex-social-card {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 12px 20px;
+    font-family: $font-stack;
+    color: black;
+    font-size: 1.6rem;
+}
+
+    // Estructura de texto para noticias clave (WhatsApp y Telegram)
+%estructura-de-info-texto-noticiasClave {
+    text-align: center;
+    line-height: 30px;
+    h2 {
+        font-size: 1.7rem;
+    }
+    .texB {
+        font-size: 1.4rem;
+    }
+    .enlace-noticiasClave {
+        a {
+            text-decoration: none;
+            color: black;
+        }
+    }
+}
+
+
+
+// NOTICIAS CLAVE
+
+.noticiasClave {
+    .container-noticiasClave-telegram {
+        @extend %flex-social-card;
+        background: linear-gradient(54deg, $color-blanco 10%, $color-telegram-start 50%, $color-telegram-end 100%);
+        
+        .img-noticiasClave-telegram {
+            .icoTele {
+                width: 50px;
+            }
+        }
+        .texto-noticiasClave {
+            @extend %estructura-de-info-texto-noticiasClave;
+        }    
+    }
+    
+    .container-noticiasClave {
+        @extend %flex-social-card;
+        background: linear-gradient(169deg, $color-blanco 10%, $color-whatsapp-start 50%, $color-whatsapp-end 100%);
+        
+        .img-noticiasClave {
+            .icoWhats {
+                width: 50px;
+            }
+        }
+        .texto-noticiasClave {
+            @extend %estructura-de-info-texto-noticiasClave;
+        }
+    }
+}

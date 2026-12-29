@@ -1,0 +1,55 @@
+@use '../abstracts/variables' as *;
+
+// FOOTER
+footer {
+    width: 100%;
+    height: auto;
+    .footer-container {
+        .up {
+            display: flex;
+            width: 100%;
+            height: 130px;
+            background-color: #6adaf4;
+            
+            section {
+                display: flex;
+                width: 50%;
+                justify-content: center;
+                align-items: center;
+            }
+            .left {
+                ul {
+                    font-family: $font-stack;
+                    font-size: 1.4rem;
+                    font-weight: 300;
+                    line-height: 1.8rem;
+                    list-style: none;
+                    
+                    li {
+                        margin: 10px 0;
+                        a {
+                            text-decoration: none;
+                            color: black;
+                        }
+                    }
+                }
+            }
+            .right {
+                img {
+                    width: 90px;
+                    height: 90px;
+                    border-radius: 12px 2px 12px 2px;
+                }
+            }
+        }
+        .down {
+            width: 100%;
+            padding-bottom: 30px;
+            font-size: 1.2rem;
+            height: auto;
+            text-align: center;   
+            background-color: #6adaf4; 
+            color: black;
+        }
+    }
+}

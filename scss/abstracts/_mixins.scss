@@ -1,0 +1,6 @@
+// scss/abstracts/_mixins.scss
+@mixin tablet {
+    @media (min-width: 768px) {
+        @content;
+    }
+}

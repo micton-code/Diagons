@@ -1,8 +1,94 @@
+.logo-Diagons {
+  position: fixed;
+  top: -1px;
+  left: -1px;
+  width: 101%;
+  height: 92px;
+  z-index: 1000;
+  background-color: #0d41ba;
+  border-bottom: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.logo-Diagons .logoPrincipal {
+  background-color: #0d41ba;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.logo-Diagons .logoPrincipal a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+.logo-Diagons .logoPrincipal a img {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+}
+.cabecera .reproductor {
+  display: flex;
+  flex-direction: row;
+}
+.cabecera .reproductor .music-container {
+  width: 50%;
+  min-width: 200px;
+  max-width: 400px;
+  border-radius: 28px;
+  padding: 2.5px;
+  display: flex;
+  justify-content: center;
+  margin: 28px auto;
+  background-color: #62bed8;
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4); /* Comentario corregido */
+}
+.cabecera .reproductor .music-container audio {
+  width: 100%;
+}
+.cabecera .reproductor .music-container audio::-webkit-media-controls-panel {
+  background-color: transparent;
+  box-shadow: none;
+}
+.cabecera .logo-Clave {
+  margin-top: 6px;
+}
+.cabecera .logo-Clave .logo-Clave-Container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cabecera .logo-Clave .logo-Clave-Container img {
+  width: 100px;
+  height: auto;
+}
+@media (min-width: 768px) {
+  .cabecera .reproductor {
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
 .ventasDiagons-container {
   margin-top: 10px;
   max-width: 100%;
   padding: 20px;
-  background: linear-gradient(50deg, rgb(238, 231, 199) 10%, rgb(237, 235, 225) 50%, rgb(242, 241, 228) 100%);
+  background: linear-gradient(50deg, #eaf6ad, rgb(237, 235, 225) 30%, #eaf6ad 100%);
   border-radius: 8px;
   font-family: "Roboto", sans-serif;
 }
@@ -62,129 +148,14 @@
   padding: 0 1rem 1rem;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  font-size: 62.5%;
-}
-
-main .noticiasClave .container-noticiasClave, main .noticiasClave .container-noticiasClave-telegram {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  padding: 12px 20px;
-  font-family: "Roboto", sans-serif;
-  color: black;
-  font-size: 1.6rem;
-}
-
-main .noticiasClave .container-noticiasClave .texto-noticiasClave, main .noticiasClave .container-noticiasClave-telegram .texto-noticiasClave {
-  text-align: center;
-  line-height: 30px;
-}
-main .noticiasClave .container-noticiasClave .texto-noticiasClave h2, main .noticiasClave .container-noticiasClave-telegram .texto-noticiasClave h2 {
-  font-size: 1.7rem;
-}
-main .noticiasClave .container-noticiasClave .texto-noticiasClave .texB, main .noticiasClave .container-noticiasClave-telegram .texto-noticiasClave .texB {
-  font-size: 1.4rem;
-}
-main .noticiasClave .container-noticiasClave .texto-noticiasClave .enlace-noticiasClave a, main .noticiasClave .container-noticiasClave-telegram .texto-noticiasClave .enlace-noticiasClave a {
-  text-decoration: none;
-  color: black;
-}
-
-.logo-Diagons {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 92px;
-  z-index: 1000;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-  border-bottom: #969a9c 1px solid;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.logo-Diagons .logoPrincipal {
-  background-color: #0d41ba;
-  height: 92px;
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.logo-Diagons .logoPrincipal picture {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-}
-.logo-Diagons .logoPrincipal picture img {
-  max-width: 220px;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-main {
-  width: 100%;
-  margin-top: 102px;
-}
-main .cabecera {
-  display: flex;
-  flex-direction: column;
-}
-main .cabecera .reproductor {
-  display: flex;
-  flex-direction: row;
-}
-main .cabecera .reproductor .music-container {
-  width: 50%;
-  min-width: 200px;
-  max-width: 400px;
-  border-radius: 28px;
-  padding: 2.5px;
-  display: flex;
-  justify-content: center;
-  margin: 28px auto;
-  background-color: #62bed8;
-  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4); /* Comentario corregido */
-}
-main .cabecera .reproductor .music-container audio {
-  width: 100%;
-}
-main .cabecera .reproductor .music-container audio::-webkit-media-controls-panel {
-  background-color: transparent;
-  box-shadow: none;
-}
-main .cabecera .logo-Clave {
-  margin-top: 6px;
-}
-main .cabecera .logo-Clave .logo-Clave-Container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-main .cabecera .logo-Clave .logo-Clave-Container img {
-  width: 100px;
-  height: auto;
-}
-main .publicidad .publicidad-container {
+.publicidad .publicidad-container {
   width: 30rem;
   height: 20rem;
   position: relative;
   overflow: hidden;
   margin: 30px auto;
 }
-main .publicidad .publicidad-container .ad-image {
+.publicidad .publicidad-container .ad-image {
   width: 100%;
   height: 100%;
   border-radius: 6px;
@@ -194,15 +165,15 @@ main .publicidad .publicidad-container .ad-image {
   opacity: 0;
   transition: opacity 0.5s ease-in-out;
 }
-main .publicidad .publicidad-container .ad-image.active {
+.publicidad .publicidad-container .ad-image.active {
   opacity: 1;
 }
-main .publicidad .publicidad-botones {
+.publicidad .publicidad-botones {
   display: flex;
   justify-content: space-evenly;
   margin-bottom: 30px;
 }
-main .publicidad .publicidad-botones #prevButton, main .publicidad .publicidad-botones #nextButton {
+.publicidad .publicidad-botones #prevButton, .publicidad .publicidad-botones #nextButton {
   background-color: #2168d3;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
   color: white;
@@ -211,54 +182,74 @@ main .publicidad .publicidad-botones #prevButton, main .publicidad .publicidad-b
   border-radius: 8px;
   cursor: pointer;
 }
-main .presentacionEmisora h1 {
+
+.presentacionEmisora h1 {
   font-family: "Roboto", sans-serif;
   text-align: center;
   font-size: 2.8rem;
   color: black;
   margin: 60px 0 30px;
 }
-main .presentacionEmisora .presentacion {
+.presentacionEmisora .presentacion {
   text-align: justify;
   padding: 0 20px 40px;
 }
-main .presentacionEmisora .presentacion p {
+.presentacionEmisora .presentacion p {
   font-family: "Roboto", sans-serif;
   font-size: 1.6rem;
   color: black;
 }
-main .noticiasClave .container-noticiasClave-telegram {
+
+.noticiasClave .container-noticiasClave, .noticiasClave .container-noticiasClave-telegram {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 12px 20px;
+  font-family: "Roboto", sans-serif;
+  color: black;
+  font-size: 1.6rem;
+}
+
+.noticiasClave .container-noticiasClave .texto-noticiasClave, .noticiasClave .container-noticiasClave-telegram .texto-noticiasClave {
+  text-align: center;
+  line-height: 30px;
+}
+.noticiasClave .container-noticiasClave .texto-noticiasClave h2, .noticiasClave .container-noticiasClave-telegram .texto-noticiasClave h2 {
+  font-size: 1.7rem;
+}
+.noticiasClave .container-noticiasClave .texto-noticiasClave .texB, .noticiasClave .container-noticiasClave-telegram .texto-noticiasClave .texB {
+  font-size: 1.4rem;
+}
+.noticiasClave .container-noticiasClave .texto-noticiasClave .enlace-noticiasClave a, .noticiasClave .container-noticiasClave-telegram .texto-noticiasClave .enlace-noticiasClave a {
+  text-decoration: none;
+  color: black;
+}
+
+.noticiasClave .container-noticiasClave-telegram {
   background: linear-gradient(54deg, #ffffff 10%, #32e1ed 50%, #1a8bdb 100%);
 }
-main .noticiasClave .container-noticiasClave-telegram .img-noticiasClave-telegram .icoTele {
+.noticiasClave .container-noticiasClave-telegram .img-noticiasClave-telegram .icoTele {
   width: 50px;
 }
-main .noticiasClave .container-noticiasClave {
+.noticiasClave .container-noticiasClave {
   background: linear-gradient(169deg, #ffffff 10%, #5eff7c 50%, #056104 100%);
 }
-main .noticiasClave .container-noticiasClave .img-noticiasClave .icoWhats {
+.noticiasClave .container-noticiasClave .img-noticiasClave .icoWhats {
   width: 50px;
 }
-main .cajaDeComentarios {
-  display: flex;
-  justify-content: center;
-  margin: 0 auto;
-  padding: 30px 0px;
-  background: linear-gradient(207.8deg, #f7cc09 16.69%, #fff 100%);
-}
-main .sobreClave {
+.sobreClave {
   text-align: justify;
   padding: 30px 20px;
   background-color: #fdf1bd;
 }
-main .sobreClave h2 {
+.sobreClave h2 {
   font-family: "Roboto", sans-serif;
   text-align: center;
   font-size: 2rem;
   color: black;
   margin-bottom: 10px;
 }
-main .sobreClave p {
+.sobreClave p {
   font-family: "Roboto", sans-serif;
   font-size: 1.6rem;
   color: black;
@@ -307,6 +298,21 @@ footer .footer-container .down {
   text-align: center;
   background-color: #6adaf4;
   color: black;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+main {
+  width: 100%;
+  margin-top: 102px;
 }
 
 /*# sourceMappingURL=main.css.map */

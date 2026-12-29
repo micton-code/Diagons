@@ -5,42 +5,74 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="./css/icons/claveIco.ico">
-    
+
     <!-- Favicon para redes sociales y dispositivos -->
     <link rel="apple-touch-icon" sizes="180x180" href="./images/logoClave25.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./images/logoClave25.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./images/logoClave25.png">
 
-    <title>Clave 99.3FM | Radio Online en Vivo desde Venezuela</title>
-    <meta name="description" content="Escucha Clave 99.3FM en vivo. Noticias, música, programas de entretenimiento y más. Radio online desde Altagracia De Orituco-Venezuela para el mundo.">
-    
+    <title>Diagons | Clave 99.3 FM</title>
+    <meta name="description" content="En Diagons vas a escuchar Clave 99.3 FM desde Altagracia de Orituco y diferentes emisoras de radio en Venezuela, verás la Vitrina Diagons, noticias y catálogo.">
+
     <!-- Etiqueta canónica -->
-    <link rel="canonical" href="https://claveonline.work/">
-    
-    <!-- Palabras clave y Open Graph -->
-    <meta name="keywords" content="Clave 99.3FM, radio online, emisora Venezuela, música en vivo, noticias clave, cosmovisión, emisora digital, programas de radio, entretenimiento, radio en línea, Altagracia De Orituco, emisora FM, radio venezolana, radio por internet, clave fm, radio clave, emisora clave, radio 99.3FM, radio noticias, programas en vivo, música venezolana, radio latina, radio hispana, radio comunitaria, radio popular, radio juvenil, radio cultural, radio educativa, radio deportiva, radio musical, radio informativa, radio interactiva, radio social, radio alternativa, radio independiente, radio local, radio regional, radio nacional, radio internacional, con estilo popular, notirumbos, noticias al dia, noticias de venezuela, noticias internacionales">
-    <meta property="og:title" content="Clave 99.3FM | Radio Online Venezuela">
-    <meta property="og:description" content="Escucha Clave 99.3FM en vivo. Noticias, música y programas en línea.">
-    <meta property="og:image" content="https://claveonline.work/images/logoClave25.png">
-    <meta property="og:url" content="https://claveonline.work">
+    <link rel="canonical" href="https://diagons.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Diagons | Clave 99.3 FM">
+    <meta property="og:description" content="Plataforma de radios online como Clave 99.3 FM en vivo, noticias y Vitrina Diagons.">
+    <meta property="og:image" content="https://diagons.com/images/logoClave25.png">
+    <meta property="og:url" content="https://diagons.com/">
     <meta property="og:type" content="website">
-    
-    <!-- Schema Markup (Google Rich Snippets)-Esto ayuda a Google a entender que eres una emisora de radio. -->
+    <meta property="og:locale" content="es_VE">
+    <meta property="og:site_name" content="Diagons">
+
+    <!-- Schema Markup (Diagons + Clave 99.3 FM) -->
     <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "RadioStation",
-            "name": "Clave 99.3FM",
-            "url": "https://claveonline.work",
-            "logo": "https://claveonline.work/images/logoClave25.png",
-            "slogan": "Tu radio online desde Altagracia De Orituco",
-            "sameAs": [
-                "https://www.facebook.com/profile.php?id=100094788442468",
-                "https://www.instagram.com/clave99.3fm/",
-                "https://www.tiktok.com/@clave99.3"
-            ],
-            "areaServed": "Venezuela"
-        }
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://diagons.com/#organization",
+                "name": "Diagons",
+                "url": "https://diagons.com/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://diagons.com/images/logoClave25.png"
+                },
+                "sameAs": [
+                    "https://www.facebook.com/profile.php?id=100094788442468",
+                    "https://www.instagram.com/clave99.3fm/",
+                    "https://www.tiktok.com/@clave99.3"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://diagons.com/#website",
+                "url": "https://diagons.com/",
+                "name": "Diagons",
+                "publisher": { "@id": "https://diagons.com/#organization" },
+                "inLanguage": "es-VE"
+            },
+            {
+                "@type": "RadioStation",
+                "@id": "https://diagons.com/#clave-99-3",
+                "name": "Clave 99.3 FM",
+                "alternateName": ["Clave 99.3FM", "Radio Clave 99.3", "Emisora Clave 99.3"],
+                "url": "https://diagons.com/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://diagons.com/images/logoClave25.png"
+                },
+                "slogan": "Tu radio online desde Altagracia de Orituco",
+                "parentOrganization": { "@id": "https://diagons.com/#organization" },
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Venezuela"
+                }
+            }
+        ]
+    }
     </script>
 
     <!-- Google AdSense -->
@@ -51,152 +83,120 @@
     <meta name="facebook-domain-verification" content="5fyswgsk9baysa8uce6l6z2wvosef1" />
 
     <!-- Google Analytics -->
-    
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CG6035V07H"></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-CG6035V07H');
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-CG6035V07H');
     </script>
-    
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,700&family=Montserrat&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-    
+
     <!-- Media querys -->
     <link rel="stylesheet" href="./css/main.css" />
     <link rel="stylesheet" href="./css/tablet.css" media="(min-width: 768px)" />
 </head>
+
 <body>
-    
     <!-- Logo Diagons -->
     <header class="logo-Diagons">
-        <!-- Logo -->
         <div class="logoPrincipal">
-            <picture>
-                <source srcset="./images/transpa.png" ">  <!--source para pantallas pequeñas -->
-                <img src="./images/transpa.png" alt="Logo de Clave 99.3 FM" /> <!--imagen por defecto -->
-            </picture>
+            <a href="./" aria-label="Inicio de Diagons">
+                <img src="./images/transpa.png" alt="Logo de Diagons" />
+            </a>
         </div>
     </header>
-    
+
     <main>
         <!-- REPRODUCTOR CLAVE 99.3 FM -->
         <section class="cabecera">
             <section class="reproductor">
-                 <!-- Logo de emisora -->
                 <div class="logo-Clave">
                     <div class="logo-Clave-Container">
-                        <img src="./images/logoClave.jpeg" alt="logo de Clave 99.3 FM" />
+                        <img src="./images/logoClave.jpeg" alt="Logo de Clave 99.3 FM en vivo" />
                     </div>
                 </div>
-                <!-- Caja de audio -->
                 <div class="music-container">
-                    <audio  controls>
-                        <source src="https://radio.diagons.com/radio" type="audio/mp3">
+                    <audio controls preload="none">
+                        <source src="https://radio.diagons.com/radio" type="audio/mpeg">
+                        Tu navegador no soporta el elemento de audio.
                     </audio>
                 </div>
             </section>
         </section>
 
-        <!-- NOTICIAS CLAVE ONLINE -->
-        <!-- <section class="notiClaveOnline">
-            <h2>Noticias Clave Online</h2>
-            <div class="noticias-container">
-                Las noticias se generarán aquí por JS 
-            </div>
-        </section> -->
-
         <!-- VENTAS DIAGONS -->
         <section class="ventasDiagons-container">
             <h2>Vitrina Diagons</h2>
             <div class="ventasDiagons-container-info">
-                 <!-- Los productos se generarán aquí por JS  -->
+                <!-- Los productos se generarán aquí por JS -->
             </div>
         </section>
 
         <!-- PUBLICIDAD INTERMEDIA -->
         <section class="publicidad">
-                <div class="publicidad-container">
-                    <img class="ad-image" src="./images/pubDig02.jpeg" alt="Publicidad Digital" loading="lazy">
-                    <img class="ad-image" src="./images/cepro24.jpeg" alt="Publicidad Cursos Cepromejur en Clave 99.3FM" loading="lazy">
-        
-                    <img class="ad-image" src="./images/cosmoVision.jpeg" alt="Cosmo Visión" loading="lazy">
-                    <img class="ad-image" src="./images/guasimal.jpeg" alt="Publicidad Guasimal en Clave 99.3FM" loading="lazy">
-                    <img class="ad-image" src="./images/fisioterapiaJei.jpeg" alt="Publicidad Fisioterapia Jeiderlyn en Clave 99.3FM" loading="lazy">
-                </div>
-                <div class="publicidad-botones">
-                    <button id="prevButton">Anterior</button>
-                    <button id="nextButton">Siguiente</button>
-                </div>
+            <div class="publicidad-container">
+                <img class="ad-image" src="./images/pubDig02.jpeg" alt="Publicidad Digital en Diagons" loading="lazy">
+                <img class="ad-image" src="./images/cepro24.jpeg" alt="Publicidad Cursos Cepromejur en Clave 99.3 FM" loading="lazy">
+                <img class="ad-image" src="./images/cosmoVision.jpeg" alt="Programa Cosmo Visión en Clave 99.3 FM" loading="lazy">
+                <img class="ad-image" src="./images/guasimal.jpeg" alt="Publicidad Guasimal en Clave 99.3 FM" loading="lazy">
+                <img class="ad-image" src="./images/fisioterapiaJei.jpeg" alt="Publicidad Fisioterapia Jeiderlyn en Clave 99.3 FM" loading="lazy">
+            </div>
+            <div class="publicidad-botones">
+                <button type="button" id="prevButton">Anterior</button>
+                <button type="button" id="nextButton">Siguiente</button>
+            </div>
         </section>
 
-        <!-- presentacion de la emisora -->
+        <!-- Presentación de la Plataforma -->
         <section class="presentacionEmisora">
-            <!-- TITULO -->
-            <h1>Clave 99.3 FM</h1>
-            
-            <!-- Presentacion -->
+            <h1>Diagons</h1>
             <section class="presentacion">
-                    <p>Bienvenido a tu emisora <strong>online en vivo</strong> desde Altagracia De Orituco, Venezuela. Aquí disfrutaras de <strong>noticias clave</strong>, música variada, entretenimiento y programas exclusivos como <em>Cosmo Visión</em>. Escúchanos en<strong> cualquier parte del mundo</strong>.</p>
-            </section> 
-        </section>    
-           
+                <p>Bienvenido a <strong>Diagons</strong>, el hogar digital de <strong>Clave 99.3 FM</strong> desde Altagracia de Orituco, Venezuela. Sintoniza música variada, noticias clave y programas exclusivos como <em>Cosmo Visión</em>, y prepárate para descubrir nuevas emisoras y ofertas especiales en <em>Vitrina Diagons</em></>.</p>
+            </section>
+        </section>
 
         <!-- Noticias Clave -->
         <section class="noticiasClave">
-            <!-- TELEGRAM -->
             <div class="container-noticiasClave-telegram">
-               
                 <div class="img-noticiasClave-telegram">
-                    <img class="icoTele" src="./css/icons/telegrama.svg" alt="telegram">
+                    <img class="icoTele" src="./css/icons/telegrama.svg" alt="Canal de Telegram de Noticias Clave">
                 </div>
-
                 <div class="texto-noticiasClave">
                     <p class="texB">Únete a nuestro canal de Telegram</p>
-                    <h2><strong>🎤 NOTICIAS CLAVE 🎤</strong></h2>
-                    <p class="enlace-noticiasClave"><a href="https://t.me/clavefm" target="_blank">Haz click aquí</a></p>
+                    <h3><strong>🎤 NOTICIAS CLAVE 🎤</strong></h3>
+                    <p class="enlace-noticiasClave"><a href="https://t.me/clavefm" target="_blank" rel="noopener noreferrer">Haz click aquí</a></p>
                 </div>
             </div>
-            
-            <!-- WHATSAPP -->
-            <div class="container-noticiasClave">
-               
-                <div class="img-noticiasClave">
-                    <img class="icoWhats" src="./css/icons/005-whatsapp_1.svg" alt="whatsapp">
-                </div>
 
+            <div class="container-noticiasClave">
+                <div class="img-noticiasClave">
+                    <img class="icoWhats" src="./css/icons/005-whatsapp_1.svg" alt="Grupo de WhatsApp de Noticias Clave">
+                </div>
                 <div class="texto-noticiasClave">
                     <p class="texB">Únete a nuestro grupo de WhatsApp</p>
-                    <h2><strong>🎧 NOTICIAS CLAVE 🎧</strong></h2>
-                    <p class="enlace-noticiasClave"><a href="https://chat.whatsapp.com/HQuH2q9HVfjBKrDbZa3ip0" target="_blank">Haz click aquí</a></p>
+                    <h3><strong>🎧 NOTICIAS CLAVE 🎧</strong></h3>
+                    <p class="enlace-noticiasClave"><a href="https://chat.whatsapp.com/HQuH2q9HVfjBKrDbZa3ip0" target="_blank" rel="noopener noreferrer">Haz click aquí</a></p>
                 </div>
             </div>
         </section>
-        
-        <!-- CAJA DE COMENTARIOS -->
-        <!-- <section class="cajaDeComentarios" >
+
+        <!-- CAJA DE COMENTARIOS (si se reactiva, usar https://diagons.com/) -->
+        <!-- <section class="cajaDeComentarios">
             <div id="fb-root"></div>
             <script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v13.0&appId=143676495387376&autoLogAppEvents=1"></script>
-            <div class="fb-comments" data-href="https://claveonline.work/" data-numposts="10" data-width="100%"></div>
+            <div class="fb-comments" data-href="https://diagons.com/" data-numposts="10" data-width="100%"></div>
         </section> -->
 
-        <!-- sobreClave -->
+        <!-- Sobre Clave -->
         <section class="sobreClave">
-            <h2>¿Qué es Clave 99.3FM?</h2>
-            <p>Clave 99.3FM es una emisora de radio online en vivo desde 
-            <strong>Altagracia de Orituco, Venezuela</strong>, que transmite música variada, 
-            noticias de Venezuela e internacionales, y programas exclusivos como <em>Cosmo Visión</em>. 
-            Conectamos con la audiencia juvenil y adulta ofreciendo entretenimiento, 
-            cultura e información en tiempo real.</p>
+            <h2>¿Qué es Clave 99.3 FM?</h2>
+            <p>Clave 99.3 FM es una emisora de radio online en vivo desde <strong>Altagracia de Orituco, Venezuela</strong>, integrada en Diagons, que transmite música variada, noticias de Venezuela e internacionales y programas exclusivos como <em>Cosmo Visión</em>.</p>
         </section>
-
-        
     </main>
 
     <footer>
@@ -204,13 +204,13 @@
             <div class="up">
                 <section class="left">
                     <ul>
-                        <li> <a href="https://www.facebook.com/profile.php?id=100094788442468" target="_blank">Facebook</a> </li>
-                        <li> <a href="https://www.instagram.com/clave99.3fm/?next=%2F" target="_blank">Instagram</a> </li>
-                        <li> <a href="https://www.tiktok.com/@clave99.3" target="_blank">Tiktok</a> </li>
+                        <li><a href="https://www.facebook.com/profile.php?id=100094788442468" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/clave99.3fm/?next=%2F" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://www.tiktok.com/@clave99.3" target="_blank" rel="noopener noreferrer">Tiktok</a></li>
                     </ul>
                 </section>
                 <section class="right">
-                    <img src="./images/logoClave.jpeg" alt="logo de Clave 2023"/>
+                    <img src="./images/logoClave.jpeg" alt="Logo de Clave 99.3 FM" />
                 </section>
             </div>
             <div class="down">
@@ -218,10 +218,8 @@
             </div>
         </div>
     </footer>
-    
+
     <script src="./js/script.js"></script>
     <script src="./js/productos.js"></script>
-    <script src="./js/noticias.js"></script>
-    
 </body>
 </html>

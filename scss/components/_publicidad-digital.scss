@@ -1,0 +1,42 @@
+@use '../abstracts/variables' as *;
+
+// PUBLICIDAD
+.publicidad {
+        .publicidad-container {
+            width: 30rem;
+            height: 20rem;
+            position: relative;
+            overflow: hidden;
+            margin: 30px auto;
+            
+            .ad-image {
+                width: 100%;
+                height: 100%;
+                border-radius: 6px;
+                position: absolute;
+                top: 0;
+                left: 0;
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+                
+                &.active {
+                    opacity: 1;
+                }
+            }
+        }
+        .publicidad-botones {
+            display: flex;
+            justify-content: space-evenly;
+            margin-bottom: 30px;
+            
+            #prevButton, #nextButton {
+                background-color: #2168d3;
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+                color: white;
+                padding: 10px 15px;
+                border: .2px solid rgba(75, 73, 73, 0);
+                border-radius: 8px;
+                cursor: pointer;
+            }
+        }
+}

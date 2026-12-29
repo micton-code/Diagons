@@ -1,0 +1,54 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.cabecera {
+        display: flex;
+        flex-direction: column;
+
+        .reproductor {
+            display: flex;
+            flex-direction: row;
+            .music-container {
+                width: 50%;
+                min-width: 200px;
+                max-width: 400px;
+                border-radius: 28px;
+                padding: 2.5px;
+                display: flex;
+                justify-content: center;
+                margin: 28px auto;
+                background-color: #62bed8;
+                box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4); /* Comentario corregido */
+                
+                audio {
+                    width: 100%;
+                    &::-webkit-media-controls-panel {
+                        background-color: transparent;
+                        box-shadow: none;
+                    }
+                }
+            }
+        }
+        
+        .logo-Clave {
+            margin-top: 6px;
+            .logo-Clave-Container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                img {
+                    width: 100px;
+                    height: auto;
+                }
+            }
+        }
+        @include tablet {
+            .reproductor {
+                display: grid;
+                align-items: center;
+                gap: 1rem;
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+}
+
